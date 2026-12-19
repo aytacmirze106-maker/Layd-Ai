@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAYD AI - Giriş</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1020;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  background: #172238;
+  padding: 30px 22px;
+  border-radius: 22px;
+  text-align: center;
+}
+
+.logo {
+  color: #55d6ff;
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+h2 {
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  border: 1px solid #354763;
+  border-radius: 12px;
+  background: #202e46;
+  color: white;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #55d6ff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.switch {
+  margin-top: 22px;
+  color: #55d6ff;
+  cursor: pointer;
+}
+
+#message {
+  color: #55d6ff;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="logo">✦ LAYD AI</div>
+
+  <h2 id="title">Xoş gəlmisən!</h2>
+
+  <form id="authForm">
+    <input id="name" placeholder="Ad və soyad" hidden>
+    <input id="email" type="email" placeholder="E-poçt" required>
+    <input id="password" type="password" placeholder="Şifrə" required minlength="6">
+
+    <button id="submitBtn" type="submit">Daxil ol</button>
+  </form>
+
+  <div class="switch" onclick="toggleMode()" id="switch">
+    Hesabın yoxdur? Qeydiyyatdan keç
+  </div>
+
+  <p id="message"></p>
+</div>
+
+<script>
+let registerMode = false;
+
+function toggleMode() {
+  registerMode = !registerMode;
+
+  document.getElementById("title").textContent =
+    registerMode ? "Yeni hesab yarat" : "Xoş gəlmisən!";
+
+  document.getElementById("name").hidden = !registerMode;
+  document.getElementById("name").required = registerMode;
+
+  document.getElementById("submitBtn").textContent =
+    registerMode ? "Qeydiyyatdan keç" : "Daxil ol";
+
+  document.getElementById("switch").textContent =
+    registerMode ? "Artıq hesabın var? Daxil ol" :
+    "Hesabın yoxdur? Qeydiyyatdan keç";
+
+  document.getElementById("message").textContent = "";
+}
+
+document.getElementById("authForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  document.getElementById("message").textContent =
+    "Ekran hazırdır! Real hesab sistemi üçün təhlükəsiz server bağlantısı lazımdır.";
+});
+</script>
+
+</body>
+</html>
