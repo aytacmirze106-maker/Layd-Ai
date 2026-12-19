@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAYD AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101522;
+  color: white;
+}
+
+header {
+  padding: 22px;
+  background: #192337;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #65d6ff;
+}
+
+header span {
+  color: #aab6ca;
+  font-size: 12px;
+}
+
+main {
+  padding: 25px 18px;
+  text-align: center;
+}
+
+.robot {
+  font-size: 65px;
+  margin-top: 65px;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+h1 b {
+  color: #65d6ff;
+}
+
+.description {
+  color: #aab6ca;
+  line-height: 1.6;
+}
+
+.chat {
+  margin-top: 45px;
+  text-align: left;
+  min-height: 150px;
+}
+
+.message {
+  background: #202d43;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.input-area {
+  position: fixed;
+  bottom: 20px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  padding: 16px;
+  border: 1px solid #35445e;
+  border-radius: 15px;
+  background: #202d43;
+  color: white;
+  outline: none;
+}
+
+button {
+  border: none;
+  background: #39bde9;
+  color: #101522;
+  padding: 15px;
+  border-radius: 15px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ LAYD AI</div>
+  <span>AZƏRBAYCANCA AI</span>
+</header>
+
+<main>
+  <div class="robot">🤖</div>
+
+  <h1>Salam, <b>Aytac!</b></h1>
+
+  <p class="description">
+    Mən LAYD AI. Sənin ağıllı köməkçinəm.
+    Nə barədə danışmaq istəyirsən?
+  </p>
+
+  <div class="chat" id="chat">
+    <div class="message">
+      ✨ Salam! Mən LAYD AI-yəm. Sənə necə kömək edə bilərəm?
+    </div>
+  </div>
+</main>
+
+<div class="input-area">
+  <input id="question" placeholder="Mesajını yaz...">
+  <button onclick="sendMessage()">Göndər</button>
+</div>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("question");
+  const chat = document.getElementById("chat");
+
+  if (input.value.trim() === "") return;
+
+  const message = document.createElement("div");
+  message.className = "message";
+  message.textContent = "👤 " + input.value;
+  chat.appendChild(message);
+
+  const answer = document.createElement("div");
+  answer.className = "message";
+  answer.textContent = "🤖 Mesajını aldım! Süni intellekt bağlantısı növbəti mərhələdə əlavə ediləcək.";
+  chat.appendChild(answer);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
