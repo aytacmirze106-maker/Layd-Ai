@@ -124,6 +124,9 @@ function toggleMode() {
 
 document.getElementById("authForm").addEventListener("submit", function(e) {
   e.preventDefault();
+const userVal = (document.getElementById("email")?.value || document.getElementById("name")?.value || "istifadeci").trim();
+localStorage.setItem("layd_user", userVal);
+window.location.href = "index.html";
 
   document.getElementById("message").textContent =
     "Ekran hazırdır! Real hesab sistemi üçün təhlükəsiz server bağlantısı lazımdır.";
