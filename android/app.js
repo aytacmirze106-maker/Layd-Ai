@@ -1,4 +1,3 @@
-
 const LAYD_AI = {
     name: "LAYD AI",
     creator: "Aytac Mirzəyeva. Xanım Mirzəyeva",
