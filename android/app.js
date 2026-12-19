@@ -2,7 +2,8 @@ const LAYD_AI = {
   name: "LAYD AI",
   creator: "Aytac Mirzəyeva. Xanım Mirzəyeva",
   language: "az",
-  endpoint: "https://SENIN-BACKEND-UNVANIN/api/chat",
+  endpoint: "https://dry-scene-1f87.aytacmirze106.workers.dev",
+
 
   welcome() {
     return "Salam! ❤️ Mən LAYD AI-yəm. Sənə necə kömək edə bilərəm?";
