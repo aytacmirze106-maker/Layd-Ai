@@ -4,102 +4,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LAYD AI</title>
+<title>LAYD AI PRO</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#090d18;
+color:white;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101522;
-  color: white;
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px;
+background:#111a2b;
 }
 
-header {
-  padding: 22px;
-  background: #192337;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#66e0ff;
 }
 
-.logo {
-  font-size: 27px;
-  font-weight: bold;
-  color: #65d6ff;
+.pro{
+background:#ffc94a;
+color:#111;
+padding:7px 12px;
+border-radius:20px;
+font-weight:bold;
 }
 
-header span {
-  color: #aab6ca;
-  font-size: 12px;
+main{
+max-width:700px;
+margin:auto;
+padding:18px;
 }
 
-main {
-  padding: 25px 18px;
-  text-align: center;
+.welcome{
+text-align:center;
+padding:25px 0;
 }
 
-.robot {
-  font-size: 65px;
-  margin-top: 65px;
+.robot{font-size:60px}
+
+h1 span{color:#66e0ff}
+
+.description{color:#aab6ca}
+
+.chat{padding-bottom:110px}
+
+.message{
+padding:14px;
+margin:12px 0;
+border-radius:15px;
+line-height:1.6;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
 }
 
-h1 {
-  font-size: 30px;
+.user{
+background:#174d78;
+margin-left:30px;
 }
 
-h1 b {
-  color: #65d6ff;
+.ai{
+background:#17243a;
+margin-right:20px;
 }
 
-.description {
-  color: #aab6ca;
-  line-height: 1.6;
+.input-area{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#111a2b;
+padding:12px;
+display:flex;
+gap:8px;
 }
 
-.chat {
-  margin-top: 45px;
-  text-align: left;
-  min-height: 150px;
+input{
+flex:1;
+min-width:0;
+background:#1b2940;
+border:1px solid #34435e;
+color:white;
+padding:14px;
+border-radius:14px;
 }
 
-.message {
-  background: #202d43;
-  padding: 15px;
-  border-radius: 15px;
-  margin-bottom: 12px;
-  line-height: 1.5;
+button{
+border:none;
+border-radius:12px;
+padding:12px;
+font-weight:bold;
+cursor:pointer;
 }
 
-.input-area {
-  position: fixed;
-  bottom: 20px;
-  left: 12px;
-  right: 12px;
-  display: flex;
-  gap: 8px;
+.send{background:#66e0ff}
+
+.tools button{
+background:#263650;
+color:white;
 }
 
-input {
-  flex: 1;
-  padding: 16px;
-  border: 1px solid #35445e;
-  border-radius: 15px;
-  background: #202d43;
-  color: white;
-  outline: none;
-}
-
-button {
-  border: none;
-  background: #39bde9;
-  color: #101522;
-  padding: 15px;
-  border-radius: 15px;
-  font-weight: bold;
+.status{
+color:#8b9bb5;
+font-size:12px;
 }
 </style>
 </head>
@@ -107,52 +122,212 @@ button {
 <body>
 
 <header>
-  <div class="logo">✦ LAYD AI</div>
-  <span>AZƏRBAYCANCA AI</span>
+<div class="logo">✦ LAYD AI</div>
+<div class="pro">⭐ PRO</div>
 </header>
 
 <main>
-  <div class="robot">🤖</div>
 
-  <h1>Salam, <b>Aytac!</b></h1>
+<div class="welcome">
+<div class="robot">🤖</div>
+<h1>Salam, <span>Aytac!</span></h1>
+<p class="description">
+Mən LAYD AI PRO. Sənin ağıllı köməkçinəm.
+</p>
+</div>
 
-  <p class="description">
-    Mən LAYD AI. Sənin ağıllı köməkçinəm.
-    Nə barədə danışmaq istəyirsən?
-  </p>
+<p class="status" id="status">🟢 AI hazırdır</p>
 
-  <div class="chat" id="chat">
-    <div class="message">
-      ✨ Salam! Mən LAYD AI-yəm. Sənə necə kömək edə bilərəm?
-    </div>
-  </div>
+<div class="chat" id="chat"></div>
+
 </main>
 
 <div class="input-area">
-  <input id="question" placeholder="Mesajını yaz...">
-  <button onclick="sendMessage()">Göndər</button>
+<div class="tools">
+<button onclick="voice()">🎤</button>
+<button onclick="theme()">🌙</button>
+<button onclick="funny()">😂</button>
+<button onclick="clearChat()">🗑️</button>
+</div>
+
+<input id="question" placeholder="LAYD AI-yə yaz...">
+
+<button class="send" onclick="send()">➤</button>
 </div>
 
 <script>
-function sendMessage() {
-  const input = document.getElementById("question");
-  const chat = document.getElementById("chat");
 
-  if (input.value.trim() === "") return;
+const endpoint =
+"https://dry-scene-1f87.aytacmirze106.workers.dev";
 
-  const message = document.createElement("div");
-  message.className = "message";
-  message.textContent = "👤 " + input.value;
-  chat.appendChild(message);
+let history = JSON.parse(
+localStorage.getItem("layd_pro_history") || "[]"
+);
 
-  const answer = document.createElement("div");
-  answer.className = "message";
-  answer.textContent = "🤖 Mesajını aldım! Süni intellekt bağlantısı növbəti mərhələdə əlavə ediləcək.";
-  chat.appendChild(answer);
+let funnyMode = false;
+let busy = false;
 
-  input.value = "";
+const chat = document.getElementById("chat");
+const input = document.getElementById("question");
+const status = document.getElementById("status");
+
+function add(text,type){
+let div=document.createElement("div");
+div.className="message "+type;
+div.textContent=(type==="user"?"👤 ":"🤖 ")+text;
+chat.appendChild(div);
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
 }
+
+function save(){
+localStorage.setItem(
+"layd_pro_history",
+JSON.stringify(history)
+);
+}
+
+function load(){
+chat.innerHTML="";
+
+if(history.length===0){
+add("Salam! ❤️ Mən LAYD AI-yəm. Sənə necə kömək edə bilərəm?","ai");
+return;
+}
+
+history.forEach(m=>{
+add(m.content,m.role==="user"?"user":"ai");
+});
+}
+
+async function send(){
+let text=input.value.trim();
+
+if(!text || busy)return;
+
+busy=true;
+input.value="";
+
+add(text,"user");
+
+history.push({
+role:"user",
+content:text
+});
+
+save();
+
+status.textContent="⏳ LAYD AI düşünür...";
+
+try{
+
+let prompt=text;
+
+if(funnyMode){
+prompt="Gülməli Azərbaycan dilində cavab ver: "+text;
+}
+
+let response=await fetch(endpoint,{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+message:prompt,
+language:"az",
+history:history.slice(-20)
+})
+});
+
+if(!response.ok)throw Error();
+
+let data=await response.json();
+let reply=data.reply||"Cavab gəlmədi.";
+
+add(reply,"ai");
+
+history.push({
+role:"assistant",
+content:reply
+});
+
+save();
+
+status.textContent="🟢 AI hazırdır";
+
+}catch(e){
+
+add("Serverə qoşulmaq alınmadı. İnterneti yoxla.","ai");
+status.textContent="🔴 Xəta";
+
+}finally{
+busy=false;
+}
+}
+
+input.addEventListener("keydown",e=>{
+if(e.key==="Enter")send();
+});
+
+function funny(){
+funnyMode=!funnyMode;
+
+status.textContent=funnyMode?
+"😂 Gülməli rejim aktivdir":
+"🟢 AI hazırdır";
+}
+
+function theme(){
+document.body.classList.toggle("light");
+
+if(document.body.classList.contains("light")){
+document.body.style.background="#f0f4fa";
+document.body.style.color="#111";
+}else{
+document.body.style.background="#090d18";
+document.body.style.color="white";
+}
+}
+
+function voice(){
+let Recognition=
+window.SpeechRecognition||
+window.webkitSpeechRecognition;
+
+if(!Recognition){
+alert("Mikrofon dəstəklənmir.");
+return;
+}
+
+let r=new Recognition();
+r.lang="az-AZ";
+
+r.onresult=e=>{
+input.value=e.results[0][0].transcript;
+send();
+};
+
+r.start();
+}
+
+function clearChat(){
+if(!confirm("Söhbəti silmək istəyirsən?"))return;
+
+history=[];
+save();
+load();
+}
+
+load();
+
 </script>
 
 </body>
 </html>
+
+
+
+  
