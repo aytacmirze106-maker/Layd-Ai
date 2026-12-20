@@ -7,114 +7,194 @@
 <title>LAYD AI PRO</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#090d18;
-color:white;
+* {
+  box-sizing: border-box;
 }
 
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:18px;
-background:#111a2b;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #090d18;
+  color: white;
 }
 
-.logo{
-font-size:24px;
-font-weight:bold;
-color:#66e0ff;
+header {
+  padding: 17px;
+  background: #111a2b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
 }
 
-.pro{
-background:#ffc94a;
-color:#111;
-padding:7px 12px;
-border-radius:20px;
-font-weight:bold;
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #66e0ff;
 }
 
-main{
-max-width:700px;
-margin:auto;
-padding:18px;
+.pro {
+  background: #ffc94a;
+  color: #111;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-weight: bold;
 }
 
-.welcome{
-text-align:center;
-padding:25px 0;
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 18px;
 }
 
-.robot{font-size:60px}
-
-h1 span{color:#66e0ff}
-
-.description{color:#aab6ca}
-
-.chat{padding-bottom:110px}
-
-.message{
-padding:14px;
-margin:12px 0;
-border-radius:15px;
-line-height:1.6;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
+.welcome {
+  text-align: center;
+  padding: 25px 0;
 }
 
-.user{
-background:#174d78;
-margin-left:30px;
+.robot {
+  font-size: 60px;
 }
 
-.ai{
-background:#17243a;
-margin-right:20px;
+h1 span {
+  color: #66e0ff;
 }
 
-.input-area{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-background:#111a2b;
-padding:12px;
-display:flex;
-gap:8px;
+.description {
+  color: #aab6ca;
+  line-height: 1.6;
 }
 
-input{
-flex:1;
-min-width:0;
-background:#1b2940;
-border:1px solid #34435e;
-color:white;
-padding:14px;
-border-radius:14px;
+.chat {
+  padding-bottom: 180px;
 }
 
-button{
-border:none;
-border-radius:12px;
-padding:12px;
-font-weight:bold;
-cursor:pointer;
+.message {
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
-.send{background:#66e0ff}
-
-.tools button{
-background:#263650;
-color:white;
+.user {
+  background: #174d78;
+  margin-left: 30px;
 }
 
-.status{
-color:#8b9bb5;
-font-size:12px;
+.ai {
+  background: #17243a;
+  margin-right: 20px;
+}
+
+.status {
+  font-size: 12px;
+  color: #8b9bb5;
+}
+
+.input-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #111a2b;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  border-top: 1px solid #26344c;
+}
+
+input {
+  flex: 1;
+  min-width: 100px;
+  background: #1b2940;
+  border: 1px solid #34435e;
+  color: white;
+  padding: 14px;
+  border-radius: 14px;
+  outline: none;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.send {
+  background: #66e0ff;
+  color: #090d18;
+}
+
+.tools {
+  display: flex;
+  gap: 5px;
+}
+
+.tools button {
+  background: #263650;
+  color: white;
+}
+
+.update-box {
+  background: #17243a;
+  border: 1px solid #34435e;
+  padding: 18px;
+  border-radius: 16px;
+  margin: 25px 0;
+}
+
+.update-box h2 {
+  color: #66e0ff;
+}
+
+.update-box textarea {
+  width: 100%;
+  height: 180px;
+  background: #090d18;
+  color: white;
+  border: 1px solid #34435e;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+.update-box button {
+  background: #66e0ff;
+  color: #090d18;
+  margin: 5px 0;
+}
+
+.light {
+  background: #f0f4fa;
+  color: #172033;
+}
+
+.light header,
+.light .input-area {
+  background: #dce7f5;
+}
+
+.light .ai,
+.light .update-box {
+  background: #dce7f5;
+  color: #172033;
+}
+
+.light input,
+.light .update-box textarea {
+  background: white;
+  color: #172033;
+}
+
+.light .tools button {
+  background: #c3d4e9;
+  color: #172033;
 }
 </style>
 </head>
@@ -122,39 +202,60 @@ font-size:12px;
 <body>
 
 <header>
-<div class="logo">✦ LAYD AI</div>
-<div class="pro">⭐ PRO</div>
+  <div class="logo">✦ LAYD AI</div>
+  <div class="pro">⭐ PRO</div>
 </header>
 
 <main>
 
 <div class="welcome">
-<div class="robot">🤖</div>
-<h1>Salam, <span>Aytac!</span></h1>
-<p class="description">
-Mən LAYD AI PRO. Sənin ağıllı köməkçinəm.
-</p>
+  <div class="robot">🤖</div>
+  <h1>Salam, <span>Aytac!</span></h1>
+  <p class="description">
+    Mən LAYD AI PRO. Sənin ağıllı köməkçinəm.
+    Azərbaycan dilində söhbət edək!
+  </p>
 </div>
 
-<p class="status" id="status">🟢 AI hazırdır</p>
+<p class="status" id="status">🟢 LAYD AI hazırdır</p>
 
 <div class="chat" id="chat"></div>
 
-</main>
-  
+<div class="update-box">
 
+<h2>📦 Özünü yeniləmə paketi</h2>
+
+<p>Yeni kodunu buraya yazıb yadda saxlaya bilərsən.</p>
+
+<textarea id="updateCode"
+placeholder="Yeniləmə kodunu buraya yaz..."></textarea>
+
+<button onclick="saveUpdate()">💾 Paketi yadda saxla</button>
+
+<button onclick="showUpdate()">📂 Paketi aç</button>
+
+<button onclick="deleteUpdate()">🗑️ Paketi sil</button>
+
+<p id="updateStatus"></p>
+
+</div>
+
+</main>
 
 <div class="input-area">
+
 <div class="tools">
-<button onclick="voice()">🎤</button>
-<button onclick="theme()">🌙</button>
-<button onclick="funny()">😂</button>
-<button onclick="clearChat()">🗑️</button>
+  <button onclick="voice()">🎤</button>
+  <button onclick="theme()">🌙</button>
+  <button onclick="funny()">😂</button>
+  <button onclick="speakLast()">🔊</button>
+  <button onclick="clearChat()">🗑️</button>
 </div>
 
 <input id="question" placeholder="LAYD AI-yə yaz...">
 
 <button class="send" onclick="send()">➤</button>
+
 </div>
 
 <script>
@@ -168,159 +269,266 @@ localStorage.getItem("layd_pro_history") || "[]"
 
 let funnyMode = false;
 let busy = false;
+let lastReply = "";
 
 const chat = document.getElementById("chat");
 const input = document.getElementById("question");
 const status = document.getElementById("status");
 
-function add(text,type){
-let div=document.createElement("div");
-div.className="message "+type;
-div.textContent=(type==="user"?"👤 ":"🤖 ")+text;
-chat.appendChild(div);
+function add(text, type) {
+  let div = document.createElement("div");
 
-window.scrollTo({
-top:document.body.scrollHeight,
-behavior:"smooth"
+  div.className = "message " + type;
+
+  div.textContent =
+    (type === "user" ? "👤 " : "🤖 ") + text;
+
+  chat.appendChild(div);
+
+  window.scrollTo({
+    top: document.body.scrollHeight,
+    behavior: "smooth"
+  });
+}
+
+function save() {
+  localStorage.setItem(
+    "layd_pro_history",
+    JSON.stringify(history)
+  );
+}
+
+function load() {
+  chat.innerHTML = "";
+
+  if (history.length === 0) {
+    add(
+      "Salam! ❤️ Mən LAYD AI-yəm. Sənə necə kömək edə bilərəm?",
+      "ai"
+    );
+    return;
+  }
+
+  history.forEach(m => {
+    add(
+      m.content,
+      m.role === "user" ? "user" : "ai"
+    );
+  });
+}
+
+async function send() {
+  let text = input.value.trim();
+
+  if (!text || busy) return;
+
+  busy = true;
+  input.value = "";
+
+  add(text, "user");
+
+  history.push({
+    role: "user",
+    content: text
+  });
+
+  save();
+
+  status.textContent = "⏳ LAYD AI düşünür...";
+
+  try {
+
+    let prompt = text;
+
+    if (funnyMode) {
+      prompt =
+        "Gülməli və əyləncəli Azərbaycan dilində cavab ver: " +
+        text;
+    }
+
+    let response = await fetch(endpoint, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        message: prompt,
+        language: "az",
+        history: history.slice(-20)
+      })
+    });
+
+    if (!response.ok) {
+      throw Error("Server xətası");
+    }
+
+    let data = await response.json();
+
+    let reply = data.reply || "Cavab gəlmədi.";
+
+    add(reply, "ai");
+
+    lastReply = reply;
+
+    history.push({
+      role: "assistant",
+      content: reply
+    });
+
+    save();
+
+    status.textContent = "🟢 LAYD AI hazırdır";
+
+  } catch (e) {
+
+    add(
+      "Serverə qoşulmaq alınmadı. İnterneti yoxla.",
+      "ai"
+    );
+
+    status.textContent = "🔴 Bağlantı xətası";
+
+  } finally {
+    busy = false;
+  }
+}
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") send();
 });
+
+function funny() {
+  funnyMode = !funnyMode;
+
+  status.textContent = funnyMode
+    ? "😂 Gülməli rejim aktivdir"
+    : "🟢 LAYD AI hazırdır";
 }
 
-function save(){
-localStorage.setItem(
-"layd_pro_history",
-JSON.stringify(history)
-);
+function theme() {
+  document.body.classList.toggle("light");
+
+  localStorage.setItem(
+    "layd_theme",
+    document.body.classList.contains("light")
+      ? "light"
+      : "dark"
+  );
 }
 
-function load(){
-chat.innerHTML="";
+function speakLast() {
+  if (!lastReply) {
+    alert("Hələ AI cavab verməyib.");
+    return;
+  }
 
-if(history.length===0){
-add("Salam! ❤️ Mən LAYD AI-yəm. Sənə necə kömək edə bilərəm?","ai");
-return;
+  if (!("speechSynthesis" in window)) {
+    alert("Səsli oxuma dəstəklənmir.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  let speech = new SpeechSynthesisUtterance(lastReply);
+
+  speech.lang = "az-AZ";
+  speech.rate = 1;
+
+  speechSynthesis.speak(speech);
 }
 
-history.forEach(m=>{
-add(m.content,m.role==="user"?"user":"ai");
-});
+function voice() {
+  let Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    alert("Mikrofon bu brauzerdə dəstəklənmir.");
+    return;
+  }
+
+  let r = new Recognition();
+
+  r.lang = "az-AZ";
+
+  r.onresult = e => {
+    input.value = e.results[0][0].transcript;
+    send();
+  };
+
+  r.onerror = () => {
+    status.textContent = "🔴 Mikrofon xətası";
+  };
+
+  r.start();
 }
 
-async function send(){
-let text=input.value.trim();
+function clearChat() {
+  if (!confirm("Bütün söhbəti silmək istəyirsən?")) {
+    return;
+  }
 
-if(!text || busy)return;
+  history = [];
+  lastReply = "";
 
-busy=true;
-input.value="";
-
-add(text,"user");
-
-history.push({
-role:"user",
-content:text
-});
-
-save();
-
-status.textContent="⏳ LAYD AI düşünür...";
-
-try{
-
-let prompt=text;
-
-if(funnyMode){
-prompt="Gülməli Azərbaycan dilində cavab ver: "+text;
+  save();
+  load();
 }
 
-let response=await fetch(endpoint,{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-message:prompt,
-language:"az",
-history:history.slice(-20)
-})
-});
+// Yeniləmə paketini yadda saxla
+function saveUpdate() {
+  const code =
+    document.getElementById("updateCode").value;
 
-if(!response.ok)throw Error();
+  if (!code.trim()) {
+    alert("Əvvəl kod yaz!");
+    return;
+  }
 
-let data=await response.json();
-let reply=data.reply||"Cavab gəlmədi.";
+  localStorage.setItem(
+    "layd_update_package",
+    code
+  );
 
-add(reply,"ai");
-
-history.push({
-role:"assistant",
-content:reply
-});
-
-save();
-
-status.textContent="🟢 AI hazırdır";
-
-}catch(e){
-
-add("Serverə qoşulmaq alınmadı. İnterneti yoxla.","ai");
-status.textContent="🔴 Xəta";
-
-}finally{
-busy=false;
-}
+  document.getElementById("updateStatus").textContent =
+    "✅ Paket yadda saxlandı!";
 }
 
-input.addEventListener("keydown",e=>{
-if(e.key==="Enter")send();
-});
+// Yeniləmə paketini aç
+function showUpdate() {
+  const code =
+    localStorage.getItem("layd_update_package");
 
-function funny(){
-funnyMode=!funnyMode;
+  if (code === null) {
+    alert("Paket tapılmadı!");
+    return;
+  }
 
-status.textContent=funnyMode?
-"😂 Gülməli rejim aktivdir":
-"🟢 AI hazırdır";
+  document.getElementById("updateCode").value = code;
+
+  document.getElementById("updateStatus").textContent =
+    "📂 Paket açıldı!";
 }
 
-function theme(){
-document.body.classList.toggle("light");
+// Yeniləmə paketini sil
+function deleteUpdate() {
+  if (!confirm("Paketi silmək istəyirsən?")) {
+    return;
+  }
 
-if(document.body.classList.contains("light")){
-document.body.style.background="#f0f4fa";
-document.body.style.color="#111";
-}else{
-document.body.style.background="#090d18";
-document.body.style.color="white";
-}
-}
+  localStorage.removeItem("layd_update_package");
 
-function voice(){
-let Recognition=
-window.SpeechRecognition||
-window.webkitSpeechRecognition;
+  document.getElementById("updateCode").value = "";
 
-if(!Recognition){
-alert("Mikrofon dəstəklənmir.");
-return;
+  document.getElementById("updateStatus").textContent =
+    "🗑️ Paket silindi!";
 }
 
-let r=new Recognition();
-r.lang="az-AZ";
-
-r.onresult=e=>{
-input.value=e.results[0][0].transcript;
-send();
-};
-
-r.start();
-}
-
-function clearChat(){
-if(!confirm("Söhbəti silmək istəyirsən?"))return;
-
-history=[];
-save();
-load();
+// Tema yaddaşı
+if (localStorage.getItem("layd_theme") === "light") {
+  document.body.classList.add("light");
 }
 
 load();
@@ -329,6 +537,7 @@ load();
 
 </body>
 </html>
+
 
 
 
